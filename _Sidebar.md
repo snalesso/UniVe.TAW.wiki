@@ -1,4 +1,4 @@
-Installazione
-Avvio
-Documentazione tecnica
-Architettura
+# Installazione
+# Avvio
+# Documentazione tecnica
+# Architettura
