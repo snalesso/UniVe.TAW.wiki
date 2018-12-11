@@ -2,9 +2,11 @@
 * Visual Studio Code
 * Node.js
 * MongoDB
+
 **Avvio**
 * Deploy applicativi
 * Avvio applicativi
+
 **Architettura**
 * Modello dati
 * API (Enpoints + DTOs)
