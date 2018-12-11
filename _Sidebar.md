@@ -9,6 +9,6 @@
 
 **Architettura**
 * Modello dati
-* [API](API) (Enpoints + DTOs)
-* [Autenticazione](Autenticazione) + Workflow
-* WebApp (components + services + routes + workflow)
+* [API](API)
+* [Autenticazione](Autenticazione)
+* WebApp
