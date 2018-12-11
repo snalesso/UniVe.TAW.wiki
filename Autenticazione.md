@@ -1,3 +1,5 @@
+# **TODO: Aggiungere Workflow e verificare HTTPS**
+
 L'autenticazione è stata implementata utilizzando [passport](https://github.com/jaredhanson/passport) (e [passport-http](passport-http)).
 
 Per autenticarsi un utente deve inviare all'endpoint /login una richiesta di tipo POST contenente l'header "Authorization" con le credenziali di accesso in formato "Basic", ossia la stringa "Basic " seguita dal valore "<username>:<password>" codificato in base 64.  
