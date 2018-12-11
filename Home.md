@@ -4,6 +4,6 @@
 * Avvio
 * Architettura
     * Modello dati
-    * API (Enpoints + DTOs)
-    * [Autenticazione](Autenticazione) + Workflow
-    * WebApp (components + services + routes + workflow)
+    * [API](API)
+    * [Autenticazione](Autenticazione)
+    * WebApp
