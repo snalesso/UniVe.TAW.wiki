@@ -2,7 +2,6 @@
 
 * Installazione
 * Avvio
-* Documentazione tecnica
 * Architettura
     * Modello dati
     * API (Enpoints + DTOs)
