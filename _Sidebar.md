@@ -5,7 +5,7 @@
 
 **Avvio**
 * Deploy applicativi
-* Avvio applicativi
+* [Avvio applicativi](Avvio-applicativi)
 
 **Architettura**
 * Modello dati
