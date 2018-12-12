@@ -1,4 +1,4 @@
 * Posizionarsi nella cartella UniVe.TAW.WebService
 * Avviare il file: `mongod.cmd`
 * Aprire la cartella UniVe.TAW.WebService in Visual Studio Code
-* Premere `F5`
+* Premere <kbd>F5</kbd>
