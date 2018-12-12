@@ -1,5 +1,3 @@
-# Documentazione
-
 * Installazione
 * Avvio
 * Architettura
