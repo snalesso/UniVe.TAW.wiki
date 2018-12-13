@@ -2,6 +2,7 @@
 * Visual Studio Code
 * Node.js
 * MongoDB
+* [JDK](Installazione-JDK)
 
 **Avvio**
 * Deploy applicativi
