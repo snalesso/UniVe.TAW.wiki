@@ -3,6 +3,8 @@
 * Node.js
 * MongoDB
 * [JDK](Installazione-JDK)
+* Angular CLI
+* gulp CLI
 
 **Avvio**
 * Deploy applicativi
