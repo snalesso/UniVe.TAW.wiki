@@ -13,3 +13,4 @@ Nel caso le credenziali siano valide, l'endpoint `/auth/login` restituisce, sott
 
 Il JWT viene salvato localmente dal client, per essere poi inserito in tutte le richieste che richiedono l'autenticazione.
 Il token viene inviato inserendo nel campo `Authorization` della richiesta una stringa in formato: `Bearer <token>`.
+La validazione del token è effettuata tramite [express-jwt](https://github.com/auth0/express-jwt), un middleware che si occupa di effettuare il parsing dell'header `Authorization` inserito nella richiesta, decodificare il token, estrarne il payload e metterlo a dispozione della funzione contenuta nell'endpoint bersaglio della richiesta tramite il campo `user` dell'oggetto `Request`.
