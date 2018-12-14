@@ -5,6 +5,7 @@
 * [JDK](Installazione-JDK)
 * Angular CLI
 * gulp CLI
+* Ionic + Cordova
 
 **Avvio**
 * Deploy applicativi
