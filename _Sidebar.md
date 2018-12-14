@@ -4,8 +4,8 @@
 * MongoDB
 * [JDK](Installazione-JDK)
 * Angular CLI
-* gulp CLI
 * Ionic + Cordova
+* gulp CLI
 
 **Avvio**
 * Deploy applicativi
