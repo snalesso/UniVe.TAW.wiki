@@ -20,14 +20,15 @@
 **Game**
 <table>
 <tr>
-<th>Endpoint</th>
-<th>Tipo</th>
-<th>Descrizione</th>
+<th align="left">Endpoint</th>
+<th align="left">Tipo</th>
+<th align="left">Tipo</th>
+<th align="left">Descrizione</th>
 </tr>
 <tr>
 <td>/game/playables</td>
 <td>GET</td>
-<td>descrizione: fornisce le informazioni relative alle partite in attesa disponibili, alla possibilità del giocatore di crearne una, l'ID dell'eventuale partita in attesa creata dall'utente, e l'ID della partita a cui il giocatore sta partecipando</td>
+<td>Fornisce le informazioni relative alle partite in attesa disponibili, alla possibilità del giocatore di crearne una, l'ID dell'eventuale partita in attesa creata dall'utente, e l'ID della partita a cui il giocatore sta partecipando</td>
 </tr>
 <table>
 * `/game/pendingMatches` `POST`
