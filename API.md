@@ -8,7 +8,7 @@
     * **Descrizione**: 
 * /users/rankings
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L92)
-    * **Response.body**: <code>net.HttpMessage<[DTOs.IUserRanking](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L186)[]></code> (l'esito della richiesta di registrazione)
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IUserRanking](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L186)[]></code> (le'elenco dei rankings)
     * **Descrizione**: 
 * /users/`:userId`
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L171)
