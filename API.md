@@ -26,16 +26,23 @@
 * `/game/pendingMatches`
   * `POST`
     * Response.body.Content: `string` (l'ID della partita in attesa creata)
-    * Descrizione: Rappresenta il comando per creare una nuova partita in attesa, l'utente che la crea è identificato tramite il JWT contenuto nella richiesta.
+    * Descrizione: Crea una nuova partita in attesa assegnata all'utente identificato tramite il JWT contenuto nella richiesta. Viene inoltre emesso un evento che rappresenta il cambiamento dell'elenco delle partite in attesa.
 * `/game/pendingMatches/:pendingMatchId`
   * `DELETE`
     * `:pendingMatchId`: L'ID della partita in attesa da eliminare
     * Response.body.Content: `boolean` (l'esito dell'operazione)
-    * Descrizione: Elimina la partita con l'ID specificato creata dall'utente identificato dal JWT contenuto nella richiesta.
+    * Descrizione: Elimina la partita con l'ID specificato creata dall'utente identificato dal JWT contenuto nella richiesta. Viene inoltre emesso un evento che rappresenta il cambiamento dell'elenco delle partite in attesa.
   * `PUT`
     * `:pendingMatchId`: L'ID della partita in attesa a cui unirsi
     * Response.body.Content: `string` (l'ID della partita creata)
-    * Descrizione: L'utente identificato dal JWT contenuto nella richiesta si unisce alla partita in attesa specificata, che diventa quindi una partita vera e propria.
+    * Eventi
+      * Cambiamento delle partite in attesa
+        * Addressee: pubblico
+        * Body: `null`
+      * Qualcuno si è unito alla partita in attesa
+        * Addressee: giocatore che ha creato la partita in attesa
+        * Body: `string` (ID della partita creata)
+    * Descrizione: L'utente identificato dal JWT contenuto nella richiesta si unisce alla partita in attesa specificata che diventa quindi una partita vera e propria e vengono i 2 eventi descritti.
 * `/game/matches/:matchId`
   * `GET`
 * `/game/matches/:matchId/config`
