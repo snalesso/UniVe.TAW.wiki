@@ -1,37 +1,40 @@
 **Premessa**: il body della risposta degli endpoint è sempre un oggetto di tipo [`net.HttpMessage<T>`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/net.ts#L1).
 
+## Users
+* /users/signup
+  * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L33)
+* /users/rankings
+  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L92)
+* /users/`:userId`
+  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L171)
+  * [DELETE](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L203)
+* /users/`:userId`/profile
+  * GET
+* /users/`:userId`/powers
+  * GET
+* /users/`:userId`/ban
+  * POST
+* /users/`:userId`/role
+  * POST
+* /users/`:userId`/matchHistory
+  * GET
+
 ## Auth
-* `/auth/login`
-  * `POST`
+* /auth/login
+  * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/AuthRoutes.ts#L47)
     * **Response.body**: `net.HttpMessage<string>` (JWT di accesso)
     * **Descrizione**: Se l'utente identificato dalle credenziali fornite non è bannato fornisce il JWT di accesso, altrimenti restituisce `null`. La gestione delle credenziali è descritta [qui](/Autenticazione).
 
-## Chat
-* `/chat/` `GET`
-* `/chat/:userId`
-  * `POST`
-  * `GET`
-
-## Users
-* `/users/signup` `POST`
-* `/users/rankings` `GET`
-* `/users/:userId` `DELETE`
-* `/users/:userId/profile` `GET`
-* `/users/:userId/powers` `GET`
-* `/users/:userId/ban` `POST`
-* `/users/:userId/role` `POST`
-* `/users/:userId/matchHistory` `GET`
-
 ## Game
-* `/game/playables`
+* /game/playables
   * `GET`
     * **Response.body**: `net.HttpMessage<DTOs.IPlayables>`
     * **Descrizione**: Fornisce le informazioni relative alle partite in attesa disponibili, alla possibilità del giocatore di crearne una, gli ID delle eventuali partita in attesa creata dall'utente e partita a cui sta partecipando
-* `/game/pendingMatches`
+* /game/pendingMatches
   * `POST`
     * **Response.body**: `net.HttpMessage<string>` (l'ID della partita in attesa creata)
     * **Descrizione**: Crea una nuova partita in attesa assegnata all'utente identificato tramite il JWT contenuto nella richiesta. Viene inoltre emesso un evento che rappresenta il cambiamento dell'elenco delle partite in attesa.
-* `/game/pendingMatches/:pendingMatchId`
+* /game/pendingMatches/`:pendingMatchId`
   * `DELETE`
     * **Response.body**: `net.HttpMessage<boolean>` (l'esito dell'operazione)
     * **Descrizione**: Elimina la partita con l'ID specificato creata dall'utente identificato dal JWT contenuto nella richiesta. Viene inoltre emesso un evento che rappresenta il cambiamento dell'elenco delle partite in attesa.
@@ -45,16 +48,23 @@
         * **Addressee**: giocatore che ha creato la partita in attesa
         * **Body**: `string` (ID della partita creata)
     * Descrizione: L'utente identificato dal JWT contenuto nella richiesta si unisce alla partita in attesa specificata che diventa quindi una partita vera e propria e vengono i 2 eventi descritti.
-* `/game/matches/:matchId`
+* /game/matches/`:matchId`
   * `GET`
-* `/game/matches/:matchId/config`
+* /game/matches/`:matchId`/config
   * `POST`
   * `GET`
-* `/game/matches/:matchId/ownSideStatus`
+* /game/matches/`:matchId`/ownSideStatus
   * `GET`
-* `/game/matches/:matchId/ownTurnInfo`
+* /game/matches/`:matchId`/ownTurnInfo
   * `GET`
-* `/game/matches/:matchId/enemyTurnInfo`
+* /game/matches/`:matchId`/enemyTurnInfo
   * `GET`
-* `/game/matches/:matchId/singleShot`
+* /game/matches/`:matchId`/singleShot
   * `POST`
+
+## Chat
+* /chat
+  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/ChatRoutes.ts#L31)
+* /chat/`:userId`
+  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/ChatRoutes.ts#L224)
+  * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/ChatRoutes.ts#L143)
