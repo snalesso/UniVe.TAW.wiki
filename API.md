@@ -3,8 +3,13 @@
 ## Users
 * /users/signup
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L33)
+    * **Request.body**: [DTOs.ISignupRequestDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L7) (le informazioni necessarie alla registrazione)
+    * **Response.body**: `net.HttpMessage<boolean>` (l'esito della richiesta di registrazione)
+    * **Descrizione**: 
 * /users/rankings
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L92)
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IUserRanking](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L186)[]></code> (l'esito della richiesta di registrazione)
+    * **Descrizione**: 
 * /users/`:userId`
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L171)
   * [DELETE](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L203)
