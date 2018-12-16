@@ -27,18 +27,18 @@
 
 ## Game
 * /game/playables
-  * `GET`
+  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/GameRoutes.ts#L32)
     * **Response.body**: `net.HttpMessage<DTOs.IPlayables>`
     * **Descrizione**: Fornisce le informazioni relative alle partite in attesa disponibili, alla possibilità del giocatore di crearne una, gli ID delle eventuali partita in attesa creata dall'utente e partita a cui sta partecipando
 * /game/pendingMatches
-  * `POST`
+  * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/PendingMatchesRoutes.ts#L37)
     * **Response.body**: `net.HttpMessage<string>` (l'ID della partita in attesa creata)
     * **Descrizione**: Crea una nuova partita in attesa assegnata all'utente identificato tramite il JWT contenuto nella richiesta. Viene inoltre emesso un evento che rappresenta il cambiamento dell'elenco delle partite in attesa.
 * /game/pendingMatches/`:pendingMatchId`
-  * `DELETE`
+  * [DELETE](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/PendingMatchesRoutes.ts#L99)
     * **Response.body**: `net.HttpMessage<boolean>` (l'esito dell'operazione)
     * **Descrizione**: Elimina la partita con l'ID specificato creata dall'utente identificato dal JWT contenuto nella richiesta. Viene inoltre emesso un evento che rappresenta il cambiamento dell'elenco delle partite in attesa.
-  * `PUT`
+  * [PUT](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/PendingMatchesRoutes.ts#L148)
     * **Response.body**: `net.HttpMessage<string>` (l'ID della partita creata)
     * **Eventi**
       * Cambiamento delle partite in attesa
@@ -49,18 +49,18 @@
         * **Body**: `string` (ID della partita creata)
     * Descrizione: L'utente identificato dal JWT contenuto nella richiesta si unisce alla partita in attesa specificata che diventa quindi una partita vera e propria e vengono i 2 eventi descritti.
 * /game/matches/`:matchId`
-  * `GET`
+  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L38)
 * /game/matches/`:matchId`/config
-  * `POST`
-  * `GET`
+  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L80)
+  * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L133)
 * /game/matches/`:matchId`/ownSideStatus
-  * `GET`
+  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L210)
 * /game/matches/`:matchId`/ownTurnInfo
-  * `GET`
+  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L266)
 * /game/matches/`:matchId`/enemyTurnInfo
-  * `GET`
+  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L458)
 * /game/matches/`:matchId`/singleShot
-  * `POST`
+  * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L341)
 
 ## Chat
 * /chat
