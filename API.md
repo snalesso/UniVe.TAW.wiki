@@ -42,6 +42,8 @@
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L463)
     * **Request.body**: <code>[DTOs.IRoleAssignmentRequestDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L229)</code> (wefwefw)
     * **Response.body**: <code>net.HttpMessage<[identity.UserRoles](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L2)></code> (faewfawe)
+    * **Eventi**:
+      * ServiceEventKeys.RolesUpdated
     * **Descrizione**: 
 * /users/`:userId`/matchHistory
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L508)
@@ -94,6 +96,15 @@
 ## Chat
 * /chat
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/ChatRoutes.ts#L31)
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IChatDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L168)[]></code> (faewfawe)
+    * **Descrizione**: 
 * /chat/`:userId`
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/ChatRoutes.ts#L224)
+    * **Request.body**: <code>[DTOs.INewMessage](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L146)</code> (wefwefw)
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IChatMessageDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L156)></code> (faewfawe)
+    * **Eventi**:
+      * ServiceEventKeys.YouGotANewMessage
+    * **Descrizione**: 
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/ChatRoutes.ts#L143)
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IChatMessageDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L156)[]></code> (wefwefw)
+    * **Descrizione**: 
