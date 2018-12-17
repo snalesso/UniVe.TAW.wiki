@@ -42,13 +42,16 @@ Tutti messaggi scambiati con l'utente eliminato vengono eliminati.
         * Addressee: pubblico
       * ServiceEventKeys.MatchCanceled
         * Addressee: utente in partita con l'utente eliminato
-    * **Descrizione**: Sposta o rimuove la data di scadenza del ban per l'utente specificato. Questa operazione può essere eseguita solo dagli utente con grado <code>[identity.Roles.Moderator](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L4)</code> o superiore. Solo gli utenti con grado <code>[identity.Roles.Administrator ](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L5)</code> possono applicare ban permanenti.
+    * **Descrizione**: Modifica o rimuove la data di scadenza del ban per l'utente specificato. Questa operazione può essere eseguita solo dagli utenti con grado <code>[identity.Roles.Moderator](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L4)</code> o superiore.  
+Solo gli utenti con grado <code>[identity.Roles.Administrator ](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L5)</code> possono applicare ban permanenti.
 * /users/`:userId`/role
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L463)
-    * **Request.body**: <code>[DTOs.IRoleAssignmentRequestDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L229)</code> (wefwefw)
-    * **Response.body**: <code>net.HttpMessage<[identity.UserRoles](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L2)></code> (faewfawe)
+    * **Request.body**: <code>[DTOs.IRoleAssignmentRequestDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L229)</code>
+    * **Response.body**: <code>net.HttpMessage<[identity.UserRoles](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L2)></code>
     * **Eventi**:
       * ServiceEventKeys.RolesUpdated
+        * Addressee: utente il cui ruolo è stato modificato
+        * Body: il nuovo ruolo assegnato
     * **Descrizione**: 
 * /users/`:userId`/matchHistory
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L508)
