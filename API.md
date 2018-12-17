@@ -82,7 +82,7 @@
       * ServiceEventKeys.PendingMatchJoined
         * **Addressee**: giocatore che ha creato la partita in attesa
         * **Body**: `string` (ID della partita creata)
-    * Descrizione: L'utente identificato dal JWT contenuto nella richiesta si unisce alla partita in attesa specificata che diventa quindi una partita vera e propria e vengono i 2 eventi descritti.
+    * **Descrizione**: L'utente identificato dal JWT contenuto nella richiesta si unisce alla partita in attesa specificata che diventa quindi una partita vera e propria e vengono i 2 eventi descritti.
 * /game/matches/`:matchId`
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L38)
     * **Response.body**: <code>net.HttpMessage<[DTOs.IMatchDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L45)></code> (faewfawe)
@@ -98,20 +98,27 @@
       * ServiceEventKeys.MatchStarted
         * **Addressee**: entrambi i giocatori
         * **Body**: <code>net.HttpMessage<[DTOs.IMatchStartedEventDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L128)></code>
-    * ** Descrizione**: 
+    * **Descrizione**: 
 * /game/matches/`:matchId`/ownSideStatus
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L210)
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IOwnSideMatchConfigStatus](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L62)></code> (faewfawe)
+    * **Descrizione**: 
 * /game/matches/`:matchId`/ownTurnInfo
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L266)
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IOwnTurnInfoDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L74)></code> (faewfawe)
+    * **Descrizione**: 
 * /game/matches/`:matchId`/enemyTurnInfo
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L458)
 * /game/matches/`:matchId`/singleShot
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L341)
+    * **Request.body**: <code>[game.ISingleShotMatchAction](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/game.ts#L66)</code> (wefwefw)
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IAttackResultDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L139)></code> (faewfawe)
     * **Eventi**:
       * ServiceEventKeys.MatchUpdated
       * ServiceEventKeys.YouGotShot
         * **Addressee**: giocatore colpito
         * **Body**: <code>net.HttpMessage<[DTOs.IYouGotShotEventDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L173)></code>
+    * **Descrizione**: 
 
 ## Chat
 * /chat
