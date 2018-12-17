@@ -24,20 +24,25 @@
         * Addressee: pubblico
       * ServiceEventKeys.MatchCanceled
         * Addressee: utente in partita con l'utente eliminato
-    * **Descrizione**: Elimina l'utente. Questa operazione può essere eseguito solo dall'amministratore. Se presente, la partita in attesa aperta dal giocatore viene chiusa o, nel caso l'utente fosse in partita, questa viene annullata e non conteggiata nello storico delle partite. Le partite già concluse rimarranno invece nel conteggio.
+    * **Descrizione**: Elimina l'utente. Questa operazione può essere eseguito solo dall'amministratore. Se presente, la partita in attesa aperta dal giocatore viene chiusa o, nel caso l'utente fosse in partita, questa viene annullata e non conteggiata nello storico delle partite. Le partite già concluse rimarranno invece nello storico.  
+Tutti messaggi scambiati con l'utente eliminato vengono eliminati.
 * /users/`:userId`/powers
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L349)
-    * **Response.body**: <code>net.HttpMessage<[DTOs.IUserPowers](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L199)></code> (faewfawe)
-    * **Descrizione**: 
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IUserPowers](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L199)></code>
+    * **Descrizione**: Restituisce un oggetto che descrive quali azioni di moderazione l'utente è autorizzato ad eseguire.
 * /users/`:userId`/ban
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L380)
-    * **Request.body**: <code>[DTOs.IUserBanRequest](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L194)</code> (wefwefw)
-    * **Response.body**: `net.HttpMessage<Date>` (faewfawe)
+    * **Request.body**: <code>[DTOs.IUserBanRequest](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L194)</code>
+    * **Response.body**: `net.HttpMessage<Date>`
     * **Eventi**:
       * ServiceEventKeys.BanUpdated
+        * Addressee: utente bannato
+        * Body: data di scadenza del ban (`null` se il ban è stato rimosso)
       * ServiceEventKeys.PendingMatchesChanged
+        * Addressee: pubblico
       * ServiceEventKeys.MatchCanceled
-    * **Descrizione**: 
+        * Addressee: utente in partita con l'utente eliminato
+    * **Descrizione**: Sposta o rimuove la data di scadenza del ban per l'utente specificato. Questa operazione può essere eseguita solo dagli utente con grado <code>[identity.Roles.Moderator](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L4)</code> o superiore. Solo gli utenti con grado <code>[identity.Roles.Administrator ](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L5)</code> possono applicare ban permanenti.
 * /users/`:userId`/role
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L463)
     * **Request.body**: <code>[DTOs.IRoleAssignmentRequestDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L229)</code> (wefwefw)
