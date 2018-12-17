@@ -16,7 +16,7 @@
   * [Avvio applicazione windows](Avvio-applicazione-windows)
 
 **Architettura**
-* Modello dati
+* [Modello dati](Modello-dati)
 * [API](API)
 * [Autenticazione](Autenticazione)
 * [WebApp](WebApp)
