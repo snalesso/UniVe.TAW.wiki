@@ -8,21 +8,45 @@
     * **Descrizione**: 
 * /users/rankings
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L92)
-    * **Response.body**: <code>net.HttpMessage<[DTOs.IUserRanking](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L186)[]></code> (le'elenco dei rankings)
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IUserRanking](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L186)[]></code> (l'elenco dei rankings)
     * **Descrizione**: 
 * /users/`:userId`
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L171)
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IUserDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L14)></code> (faewfawe)
+    * **Descrizione**: 
   * [DELETE](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L203)
+    * **Response.body**: `net.HttpMessage<boolean>` (l'esito della richiesta di eliminazione account)
+    * **Eventi**:
+      * ServiceEventKeys.UserDeleted
+      * ServiceEventKeys.PendingMatchesChanged
+      * ServiceEventKeys.MatchCanceled
+    * **Descrizione**: 
 * /users/`:userId`/profile
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L299)
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IUserProfile](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L181)></code> (faewfawe)
+    * **Descrizione**: 
 * /users/`:userId`/powers
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L349)
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IUserPowers](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L199)></code> (faewfawe)
+    * **Descrizione**: 
 * /users/`:userId`/ban
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L380)
+    * **Request.body**: <code>[DTOs.IUserBanRequest](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L194)</code> (wefwefw)
+    * **Response.body**: `net.HttpMessage<Date>` (faewfawe)
+    * **Eventi**:
+      * ServiceEventKeys.BanUpdated
+      * ServiceEventKeys.PendingMatchesChanged
+      * ServiceEventKeys.MatchCanceled
+    * **Descrizione**: 
 * /users/`:userId`/role
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L463)
+    * **Request.body**: <code>[DTOs.IRoleAssignmentRequestDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L229)</code> (wefwefw)
+    * **Response.body**: <code>net.HttpMessage<[identity.UserRoles](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L2)></code> (faewfawe)
+    * **Descrizione**: 
 * /users/`:userId`/matchHistory
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L508)
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IEndedMatchSummaryDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L221)[]></code> (faewfawe)
+    * **Descrizione**: 
 
 ## Auth
 * /auth/login
