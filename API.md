@@ -1,30 +1,30 @@
 **Premessa**: il body della risposta degli endpoint è sempre un oggetto di tipo [`net.HttpMessage<T>`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/net.ts#L1).
 
 ## Users
-* /users/signup
+* /users
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L33)
+    * **Autenticazione richiesta**: NO
     * **Request.body**: [DTOs.ISignupRequestDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L7) (le informazioni necessarie alla registrazione)
     * **Response.body**: `net.HttpMessage<boolean>` (l'esito della richiesta di registrazione)
-    * **Descrizione**: 
+    * **Descrizione**: Crea un nuovo utente con le caratteristiche specificate.
 * /users/rankings
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L92)
     * **Response.body**: <code>net.HttpMessage<[DTOs.IUserRanking](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L186)[]></code> (l'elenco dei rankings)
-    * **Descrizione**: 
+    * **Descrizione**: Restituisce la classifica dei 10 giocatori migliori, valutati in base a percentuale di vittoria e numero di partite vinte.
 * /users/`:userId`
-  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L171)
-    * **Response.body**: <code>net.HttpMessage<[DTOs.IUserDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L14)></code> (faewfawe)
-    * **Descrizione**: 
+  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L299)
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IUserProfile](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L181)></code>
+    * **Descrizione**: Restituisce tutte le informazioni sull'utente: dati del profile e valori di ranking.
   * [DELETE](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L203)
     * **Response.body**: `net.HttpMessage<boolean>` (l'esito della richiesta di eliminazione account)
     * **Eventi**:
       * ServiceEventKeys.UserDeleted
+        * Addressee: utente eliminato
       * ServiceEventKeys.PendingMatchesChanged
+        * Addressee: pubblico
       * ServiceEventKeys.MatchCanceled
-    * **Descrizione**: 
-* /users/`:userId`/profile
-  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L299)
-    * **Response.body**: <code>net.HttpMessage<[DTOs.IUserProfile](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L181)></code> (faewfawe)
-    * **Descrizione**: 
+        * Addressee: utente in partita con l'utente eliminato
+    * **Descrizione**: Elimina l'utente. Questa operazione può essere eseguito solo dall'amministratore. Se presente, la partita in attesa aperta dal giocatore viene chiusa o, nel caso l'utente fosse in partita, questa viene annullata e non conteggiata nello storico delle partite. Le partite già concluse rimarranno invece nel conteggio.
 * /users/`:userId`/powers
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L349)
     * **Response.body**: <code>net.HttpMessage<[DTOs.IUserPowers](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L199)></code> (faewfawe)
