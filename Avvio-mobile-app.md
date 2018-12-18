@@ -1,3 +1,5 @@
+> <u>**Importante**: Prima di avviare il client, assicurarsi di che il task "Export dependencies" del progetto WebService sia stato eseguito almeno una volta, tramite il pannello dei task o tramite il debug launcher "Export dependencies & launch WebService"</u>
+
 * Aprire la cartella <u>UniVe.TAW.Mobile</u> in Visual Studio Code
 * Aprire il file <a href="https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.Mobile/src/app/services/ServiceConstants.ts"><u>src\app\services\ServiceConstants.ts</u></a>
   * Web browser
