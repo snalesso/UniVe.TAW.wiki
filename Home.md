@@ -4,7 +4,8 @@
 * [Autenticazione](Autenticazione)
 * [WebApp](WebApp)
 
-[Installazione](Installazione)
+**Installazione**
+* [Installazione](Installazione)
 
 **Avvio**
 * [Avvio Web Service](Avvio-Web-Service)
