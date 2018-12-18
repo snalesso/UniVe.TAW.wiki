@@ -1,62 +1,60 @@
-**Premessa**: il body della risposta degli endpoint è sempre un oggetto di tipo [`net.HttpMessage<T>`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/net.ts#L1).
+**Premessa**: il body delle risposte degli endpoints è sempre un oggetto di tipo [`net.HttpMessage<T>`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/net.ts#L1).
 
 ## Users
 * /users
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L33)
-    * **Autenticazione richiesta**: NO
+    * **Autenticazione richiesta**: no
     * **Request.body**: [DTOs.ISignupRequestDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L7) (le informazioni necessarie alla registrazione)
     * **Response.body**: `net.HttpMessage<boolean>` (l'esito della richiesta di registrazione)
     * **Descrizione**: Crea un nuovo utente con le caratteristiche specificate.
 * /users/rankings
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L92)
+    * **Autenticazione richiesta**: no
     * **Response.body**: <code>net.HttpMessage<[DTOs.IUserRanking](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L186)[]></code> (l'elenco dei rankings)
     * **Descrizione**: Restituisce la classifica dei 10 giocatori migliori, valutati in base a percentuale di vittoria e numero di partite vinte.
 * /users/`:userId`
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L299)
-    * **Response.body**: <code>net.HttpMessage<[DTOs.IUserProfile](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L181)></code>
-    * **Descrizione**: Restituisce tutte le informazioni sull'utente: dati del profile e valori di ranking.
+    * **Autenticazione richiesta**: no
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IUserProfile](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L181)></code> (le informazioni del profilo)
+    * **Descrizione**: Restituisce tutte le informazioni sull'utente: dati del profilo e valori di ranking.
   * [DELETE](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L203)
+    * **Autenticazione richiesta**: si
     * **Response.body**: `net.HttpMessage<boolean>` (l'esito della richiesta di eliminazione account)
     * **Eventi**:
-      * ServiceEventKeys.UserDeleted
-        * Addressee: utente eliminato
-      * ServiceEventKeys.PendingMatchesChanged
-        * Addressee: pubblico
-      * ServiceEventKeys.MatchCanceled
-        * Addressee: utente in partita con l'utente eliminato
+      * UserDeleted
+      * PendingMatchesChanged
+      * MatchCanceled
     * **Descrizione**: Elimina l'utente. Questa operazione può essere eseguito solo dall'amministratore. Se presente, la partita in attesa aperta dal giocatore viene chiusa o, nel caso l'utente fosse in partita, questa viene annullata e non conteggiata nello storico delle partite. Le partite già concluse rimarranno invece nello storico.  
 Tutti messaggi scambiati con l'utente eliminato vengono eliminati.
 * /users/`:userId`/powers
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L349)
-    * **Response.body**: <code>net.HttpMessage<[DTOs.IUserPowers](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L199)></code>
+    * **Autenticazione richiesta**: si
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IUserPowers](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L199)></code> (le azioni di moderazione disponibili)
     * **Descrizione**: Restituisce un oggetto che descrive quali azioni di moderazione l'utente è autorizzato ad eseguire.
 * /users/`:userId`/ban
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L380)
-    * **Request.body**: <code>[DTOs.IUserBanRequest](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L194)</code>
-    * **Response.body**: `net.HttpMessage<Date>`
+    * **Autenticazione richiesta**: si
+    * **Request.body**: <code>[DTOs.IUserBanRequest](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L194)</code> (trasporta la durata del ban)
+    * **Response.body**: `net.HttpMessage<Date>` (la data di scadenza del ban)
     * **Eventi**:
-      * ServiceEventKeys.BanUpdated
-        * Addressee: utente bannato
-        * Body: data di scadenza del ban (`null` se il ban è stato rimosso)
-      * ServiceEventKeys.PendingMatchesChanged
-        * Addressee: pubblico
-      * ServiceEventKeys.MatchCanceled
-        * Addressee: utente in partita con l'utente eliminato
+      * UserBanned
+      * PendingMatchesChanged
+      * MatchCanceled
     * **Descrizione**: Modifica o rimuove la data di scadenza del ban per l'utente specificato. Questa operazione può essere eseguita solo dagli utenti con grado <code>[identity.Roles.Moderator](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L4)</code> o superiore.  
 Solo gli utenti con grado <code>[identity.Roles.Administrator ](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L5)</code> possono applicare ban permanenti.
 * /users/`:userId`/role
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L463)
-    * **Request.body**: <code>[DTOs.IRoleAssignmentRequestDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L229)</code>
-    * **Response.body**: <code>net.HttpMessage<[identity.UserRoles](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L2)></code>
+    * **Autenticazione richiesta**: si
+    * **Request.body**: <code>[DTOs.IRoleAssignmentRequestDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L229)</code> (trasporta il nuovo ruolo da assegnare)
+    * **Response.body**: <code>net.HttpMessage<[identity.UserRole](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L2)></code> (il nuovo ruolo assegnato)
     * **Eventi**:
-      * ServiceEventKeys.RolesUpdated
-        * Addressee: utente il cui ruolo è stato modificato
-        * Body: il nuovo ruolo assegnato
-    * **Descrizione**: 
+      * ServiceEventKeys.UserRoleUpdated
+    * **Descrizione**: Modifica il ruolo dell'utente specificato. Questa operazione può essere eseguita solo dagli utenti con grado <code>[identity.Roles.Administrator ](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L5)</code>.
 * /users/`:userId`/matchHistory
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L508)
-    * **Response.body**: <code>net.HttpMessage<[DTOs.IEndedMatchSummaryDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L221)[]></code> (faewfawe)
-    * **Descrizione**: 
+    * **Autenticazione richiesta**: no
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IEndedMatchSummaryDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L221)[]></code> (la lista delle partite)
+    * **Descrizione**: Restituisce la lista delle ultime 20 partite giocate dall'utente specificato.
 
 ## Auth
 * /auth/login
