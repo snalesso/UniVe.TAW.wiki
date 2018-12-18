@@ -1,4 +1,4 @@
-**Importante**: Eseguire questo step prima di avviare qualsiasi client
+> <u>**Importante**: Eseguire questo step prima di avviare qualsiasi client</u>
 
 * Aprire la cartella <u>UniVe.TAW.WebService</u>
 * Eseguire: `mongod.cmd`
