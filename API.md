@@ -142,7 +142,7 @@ Solo gli utenti con grado <code>[infrastructure.identity.Roles.Administrator ](h
       * MatchUpdated
       * YouGotShot
         * **Addressee**: giocatore colpito
-        * **Body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IYouGotShotEventDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L173)></code>
+        * **Body**: [`application.DTOs.IYouGotShotEventDto`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L173)
     * **Descrizione**: Effettua un attacco su una singola coordinata, e restituisce un oggetto che descrive i cambiamenti che l'attacco hanno causato al campo avversario e allo stato della partita.
 
 ## Chat
@@ -162,4 +162,6 @@ Solo gli utenti con grado <code>[infrastructure.identity.Roles.Administrator ](h
     * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IChatMessageDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L156)[]></code> (il messaggio inviato e il relativo timestamp)
     * **Eventi**:
       * YouGotANewMessage
+        * **Addressee**: giocatore a cui è indirizzato il messaggio
+        * **Body**: [`application.DTOs.IChatMessageDto`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L156)
     * **Descrizione**: Invia un messaggio all'utente specificato e, in caso la consegna vada a buon fine, restituisce il messaggio inviato con il timestamp della consegna.
