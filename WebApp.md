@@ -7,7 +7,7 @@ La WebApp, realizzata con Angular6, si compone delle seguenti pagine
   * Configuratore
   * Campo giocatore
   * Campo avversario
-  * Chat in-match
+  * Chat
 * Chat
 * Rankings
 * Profilo
