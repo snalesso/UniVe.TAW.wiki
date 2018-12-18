@@ -129,15 +129,18 @@ Solo gli utenti con grado <code>[identity.Roles.Administrator ](https://github.c
 ## Chat
 * /chat
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/ChatRoutes.ts#L31)
-    * **Response.body**: <code>net.HttpMessage<[DTOs.IChatDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L168)[]></code> (faewfawe)
-    * **Descrizione**: 
+    * **Autenticazione richiesta**: si
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IChatDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L168)[]></code> (la lista delle chat)
+    * **Descrizione**: Restituisce la lista degli utenti con cui l'utente specificato può parlare, e per gli utenti con cui ha già parlato il relativo storico dei messaggi scambiati.
 * /chat/`:userId`
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/ChatRoutes.ts#L224)
-    * **Request.body**: <code>[DTOs.INewMessage](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L146)</code> (wefwefw)
-    * **Response.body**: <code>net.HttpMessage<[DTOs.IChatMessageDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L156)></code> (faewfawe)
+    * **Autenticazione richiesta**: si
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IChatMessageDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L156)></code> (la lista dei messaggi)
+    * **Descrizione**: Restituisce la lista dei messaggi scambiati con l'utente specificato.
+  * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/ChatRoutes.ts#L143)
+    * **Autenticazione richiesta**: si
+    * **Request.body**: <code>[DTOs.INewMessage](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L146)</code> (il messaggio da inviare)
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IChatMessageDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L156)[]></code> (il messaggio inviato e il relativo timestamp)
     * **Eventi**:
       * ServiceEventKeys.YouGotANewMessage
-    * **Descrizione**: 
-  * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/ChatRoutes.ts#L143)
-    * **Response.body**: <code>net.HttpMessage<[DTOs.IChatMessageDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L156)[]></code> (wefwefw)
-    * **Descrizione**: 
+    * **Descrizione**: Invia un messaggio all'utente specificato e, in caso la consegna vada a buon fine, restituisce il messaggio inviato con il timestamp della consegna.
