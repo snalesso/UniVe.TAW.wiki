@@ -6,7 +6,7 @@
     * **Autenticazione richiesta**: no
     * **Request.body**: [application.DTOs.ISignupRequestDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L7) (le informazioni necessarie alla registrazione)
     * **Response.body**: `infrastructure.net.HttpMessage<boolean>` (l'esito della richiesta di registrazione)
-    * **Descrizione**: Crea un nuovo utente con le caratteristiche specificate.
+    * **Descrizione**: Crea un nuovo utente con le caratteristiche specificate e restituisce l'esito della registrazione.
 * /users/rankings
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L92)
     * **Autenticazione richiesta**: no
