@@ -22,9 +22,12 @@
     * **Response.body**: `net.HttpMessage<boolean>` (l'esito della richiesta di eliminazione account)
     * **Eventi**:
       * UserDeleted
+        * **Addressee**: utente il cui account è stato eliminato
       * PendingMatchesChanged
+        * **Addressee**: pubblico
       * MatchCanceled
-    * **Descrizione**: Elimina l'utente. Questa operazione può essere eseguito solo dall'amministratore. Se presente, la partita in attesa aperta dal giocatore viene chiusa o, nel caso l'utente fosse in partita, questa viene annullata e non conteggiata nello storico delle partite. Le partite già concluse rimarranno invece nello storico.  
+        * **Addressee**: eventuale utente che era in partita con l'utente eliminato
+    * **Descrizione**: Elimina l'utente specificato. Questa operazione può essere eseguito solo dall'amministratore. Se presente, la partita in attesa aperta dal giocatore viene chiusa o, nel caso l'utente fosse in partita, questa viene annullata e non conteggiata nello storico delle partite. Le partite già concluse rimarranno invece nello storico.  
 Tutti messaggi scambiati con l'utente eliminato vengono eliminati.
 * /users/`:userId`/powers
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L349)
@@ -38,17 +41,23 @@ Tutti messaggi scambiati con l'utente eliminato vengono eliminati.
     * **Response.body**: `net.HttpMessage<Date>` (la data di scadenza del ban)
     * **Eventi**:
       * UserBanned
+        * **Addressee**: utente il cui account è stato bannato
       * PendingMatchesChanged
+        * **Addressee**: pubblico
       * MatchCanceled
+        * **Addressee**: eventuale utente che era in partita con l'utente bannato
     * **Descrizione**: Modifica o rimuove la data di scadenza del ban per l'utente specificato. Questa operazione può essere eseguita solo dagli utenti con grado <code>[identity.Roles.Moderator](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L4)</code> o superiore.  
 Solo gli utenti con grado <code>[identity.Roles.Administrator ](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L5)</code> possono applicare ban permanenti.
+Solo gli utenti con grado <code>[identity.Roles.Administrator ](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L5)</code> possono applicare ban ad altri utenti con grado <code>[identity.Roles.Administrator ](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L5)</code>.
 * /users/`:userId`/role
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L463)
     * **Autenticazione richiesta**: si
     * **Request.body**: <code>[DTOs.IRoleAssignmentRequestDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L229)</code> (trasporta il nuovo ruolo da assegnare)
     * **Response.body**: <code>net.HttpMessage<[identity.UserRole](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L2)></code> (il nuovo ruolo assegnato)
     * **Eventi**:
-      * ServiceEventKeys.UserRoleUpdated
+      * UserRoleUpdated
+        * **Addressee**: utente il cui ruolo è stato cambiato
+        * **Body**: <code>[identity.UserRole](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L2)</code> (il nuovo ruolo assegnato)
     * **Descrizione**: Modifica il ruolo dell'utente specificato. Questa operazione può essere eseguita solo dagli utenti con grado <code>[identity.Roles.Administrator ](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/identity.ts#L5)</code>.
 * /users/`:userId`/matchHistory
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/UsersRoutes.ts#L508)
@@ -59,69 +68,76 @@ Solo gli utenti con grado <code>[identity.Roles.Administrator ](https://github.c
 ## Auth
 * /auth/login
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/AuthRoutes.ts#L47)
+    * **Autenticazione richiesta**: no
     * **Response.body**: `net.HttpMessage<string>` (JWT di accesso)
     * **Descrizione**: Se l'utente identificato dalle credenziali fornite non è bannato fornisce il JWT di accesso, altrimenti restituisce `null`. La gestione delle credenziali è descritta [qui](/Autenticazione).
 
 ## Game
 * /game/playables
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/GameRoutes.ts#L32)
+    * **Autenticazione richiesta**: si
     * **Response.body**: <code>net.HttpMessage<[DTOs.IPlayables](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L111)></code>
     * **Descrizione**: Fornisce le informazioni relative alle partite in attesa disponibili, alla possibilità del giocatore di crearne una, gli ID delle eventuali partita in attesa creata dall'utente e partita a cui sta partecipando
 * /game/pendingMatches
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/PendingMatchesRoutes.ts#L37)
+    * **Autenticazione richiesta**: si
     * **Response.body**: `net.HttpMessage<string>` (l'ID della partita in attesa creata)
     * **Eventi**:
-      * ServiceEventKeys.PendingMatchesChanged
-    * **Descrizione**: Crea una nuova partita in attesa assegnata all'utente identificato tramite il JWT contenuto nella richiesta. Viene inoltre emesso un evento che rappresenta il cambiamento dell'elenco delle partite in attesa.
+      * PendingMatchesChanged
+        * **Addressee**: pubblico
+    * **Descrizione**: Crea una nuova partita in attesa assegnata all'utente identificato tramite il JWT contenuto nella richiesta.
 * /game/pendingMatches/`:pendingMatchId`
   * [DELETE](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/PendingMatchesRoutes.ts#L99)
+    * **Autenticazione richiesta**: si
     * **Response.body**: `net.HttpMessage<boolean>` (l'esito dell'operazione)
     * **Eventi**:
-      * ServiceEventKeys.PendingMatchesChanged
-    * **Descrizione**: Elimina la partita con l'ID specificato creata dall'utente identificato dal JWT contenuto nella richiesta. Viene inoltre emesso un evento che rappresenta il cambiamento dell'elenco delle partite in attesa.
+      * PendingMatchesChanged
+        * **Addressee**: pubblico
+    * **Descrizione**: Elimina la partita con l'ID specificato creata dall'utente identificato dal JWT contenuto nella richiesta.
   * [PUT](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/PendingMatchesRoutes.ts#L148)
+    * **Autenticazione richiesta**: si
     * **Response.body**: `net.HttpMessage<string>` (l'ID della partita creata)
     * **Eventi**
-      * ServiceEventKeys.PendingMatchesChanged
+      * PendingMatchesChanged
         * **Addressee**: pubblico
-        * **Body**: `null`
-      * ServiceEventKeys.PendingMatchJoined
+      * PendingMatchJoined
         * **Addressee**: giocatore che ha creato la partita in attesa
         * **Body**: `string` (ID della partita creata)
-    * **Descrizione**: L'utente identificato dal JWT contenuto nella richiesta si unisce alla partita in attesa specificata che diventa quindi una partita vera e propria e vengono i 2 eventi descritti.
+    * **Descrizione**: L'utente identificato dal JWT contenuto nella richiesta si unisce alla partita in attesa specificata che diventa quindi una partita vera e propria.
 * /game/matches/`:matchId`
-  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L38)
-    * **Response.body**: <code>net.HttpMessage<[DTOs.IMatchDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L45)></code> (faewfawe)
-    * **Descrizione**: 
+  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L210)
+    * **Autenticazione richiesta**: si
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IOwnSideMatchStatus](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L62)></code> (informazioni sulla partita)
+    * **Descrizione**: Restituisce tutte le informazioni relative alla partita a cui l'utente loggato sta partecipando, e solamente le informazioni ad esso visibili.
 * /game/matches/`:matchId`/config
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L80)
-    * **Response.body**: <code>net.HttpMessage<[DTOs.IOwnSideMatchConfigStatus](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L62)></code> (faewfawe)
-    * **Descrizione**: 
+    * **Autenticazione richiesta**: si
+    * **Response.body**: <code>net.HttpMessage<[DTOs.IMatchConfigStatus](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L62)></code> (la stato della configurazione della flotta)
+    * **Descrizione**: Restituisce un oggetto che descrive se l'utente ha completato la fase di configurazione della flotta, e le i vincoli di configurazione nel caso questa non sia ancora stata effettuata.
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L133)
-    * **Request.body**: <code>[game.IShipPlacement](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/game.ts#L26)[]</code>
-    * **Response.body**: <code>net.HttpMessage<[DTOs.IOwnSideMatchConfigStatus](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L62)></code>
+    * **Autenticazione richiesta**: si
+    * **Request.body**: <code>[game.IShipPlacement](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/game.ts#L26)[]</code> (posizionamento e orientamento di ogni singola nave)
+    * **Response.body**: `net.HttpMessage<bool>` (l'esito della configurazione)
     * **Eventi**
-      * ServiceEventKeys.MatchStarted
+      * MatchStarted
         * **Addressee**: entrambi i giocatori
         * **Body**: <code>net.HttpMessage<[DTOs.IMatchStartedEventDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L128)></code>
-    * **Descrizione**: 
-* /game/matches/`:matchId`/ownSideStatus
-  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L210)
-    * **Response.body**: <code>net.HttpMessage<[DTOs.IOwnSideMatchConfigStatus](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L62)></code> (faewfawe)
-    * **Descrizione**: 
+    * **Descrizione**: Invia l'elenco dei posizionamenti e degli orientamenti di ogni singola nave, e restituisce l'esito della configurazione.
 * /game/matches/`:matchId`/ownTurnInfo
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L266)
+    * **Autenticazione richiesta**: si
     * **Response.body**: <code>net.HttpMessage<[DTOs.IOwnTurnInfoDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L74)></code> (faewfawe)
     * **Descrizione**: 
 * /game/matches/`:matchId`/enemyTurnInfo
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L458)
 * /game/matches/`:matchId`/singleShot
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L341)
+    * **Autenticazione richiesta**: si
     * **Request.body**: <code>[game.ISingleShotMatchAction](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/game.ts#L66)</code> (wefwefw)
     * **Response.body**: <code>net.HttpMessage<[DTOs.IAttackResultDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L139)></code> (faewfawe)
     * **Eventi**:
-      * ServiceEventKeys.MatchUpdated
-      * ServiceEventKeys.YouGotShot
+      * MatchUpdated
+      * YouGotShot
         * **Addressee**: giocatore colpito
         * **Body**: <code>net.HttpMessage<[DTOs.IYouGotShotEventDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L173)></code>
     * **Descrizione**: 
@@ -142,5 +158,5 @@ Solo gli utenti con grado <code>[identity.Roles.Administrator ](https://github.c
     * **Request.body**: <code>[DTOs.INewMessage](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L146)</code> (il messaggio da inviare)
     * **Response.body**: <code>net.HttpMessage<[DTOs.IChatMessageDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L156)[]></code> (il messaggio inviato e il relativo timestamp)
     * **Eventi**:
-      * ServiceEventKeys.YouGotANewMessage
+      * YouGotANewMessage
     * **Descrizione**: Invia un messaggio all'utente specificato e, in caso la consegna vada a buon fine, restituisce il messaggio inviato con il timestamp della consegna.
