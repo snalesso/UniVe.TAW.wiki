@@ -139,10 +139,12 @@ Solo gli utenti con grado <code>[infrastructure.identity.Roles.Administrator ](h
     * **Request.body**: <code>[infrastructure.game.ISingleShotMatchAction](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/game.ts#L66)</code> (wefwefw)
     * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IAttackResultDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L139)></code> (il risultato dell'attacco)
     * **Eventi**:
-      * MatchUpdated
       * YouGotShot
         * **Addressee**: giocatore colpito
         * **Body**: [`application.DTOs.IYouGotShotEventDto`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L173)
+      * MatchEnded
+        * **Addressee**: entrambi i giocatori
+        * **Body**: [`application.DTOs.IMatchEndedEventDto`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L173)
     * **Descrizione**: Effettua un attacco su una singola coordinata, e restituisce un oggetto che descrive i cambiamenti che l'attacco hanno causato al campo avversario e allo stato della partita.
 
 ## Chat
