@@ -1,3 +1,9 @@
+**Architettura**
+* [Modello dati](Modello-dati)
+* [API](API)
+* [Autenticazione](Autenticazione)
+* [WebApp](WebApp)
+
 **Installazione**
 * Visual Studio Code
 * Node.js
@@ -12,9 +18,3 @@
 * [Avvio WebApp](Avvio-WebApp)
 * [Avvio mobile app](Avvio-mobile-app)
 * [Avvio applicazione windows](Avvio-applicazione-windows)
-
-**Architettura**
-* [Modello dati](Modello-dati)
-* [API](API)
-* [Autenticazione](Autenticazione)
-* [WebApp](WebApp)
