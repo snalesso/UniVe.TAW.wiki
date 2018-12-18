@@ -4,14 +4,7 @@
 * [Autenticazione](Autenticazione)
 * [WebApp](WebApp)
 
-**Installazione**
-* Visual Studio Code
-* Node.js
-* MongoDB
-* [JDK](Installazione-JDK)
-* Angular CLI
-* Ionic + Cordova
-* gulp CLI
+[Installazione](Installazione)
 
 **Avvio**
 * [Avvio Web Service](Avvio-Web-Service)
