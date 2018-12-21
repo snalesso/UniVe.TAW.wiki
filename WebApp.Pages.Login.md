@@ -4,4 +4,4 @@ La pagina di login è mappata sulla route `/login` e visualizza il component `ap
 * Username
 * Password
 
-Tramite il servizio `app/services/identity.service.ts` effettua la richesta POST a `/auth/login` per eseguire l'autenticazione ed ottenere il JWT necessario alla validazione delle richieste successive.
+Tramite il servizio `app/services/identity.service.ts` effettua la procedura di login per ottenere il JWT necessario alla validazione delle richieste successive.
