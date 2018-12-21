@@ -9,4 +9,4 @@ La pagina di registrazione è mappata sulla route `/signup` e visualizza il comp
 
 Tramite il servizio `app/services/identity.service.ts` effettua la chiamata a `/users:POST` per eseguire la registrazione.
 
-La richiesta di registrazione può essere inviata solo se tutti i campi obbligatori sono stati compilati e se le password inserite nei 2 campi `Password` e `Ripeti Password` corrispondono.
+La richiesta di registrazione può essere inviata solo se tutti i campi obbligatori sono stati compilati e se le password inserite nei campi `Password` e `Ripeti Password` corrispondono.
