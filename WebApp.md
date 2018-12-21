@@ -1,14 +1,22 @@
-La WebApp, realizzata con Angular6, si compone delle seguenti pagine
+La web application è formata dalle seguenti pagine:
 
 * Registrazione
 * Login
 * Match Finder
 * Match
-  * Configuratore
-  * Campo giocatore
-  * Campo avversario
-  * Chat
 * Chat
 * Rankings
 * Profilo
-  * Match history
+
+**Components**
+
+* ...
+
+**Services**
+
+* `auth.service.ts`
+* `chat.service.ts`
+* `game.service.ts`
+* `identity.service.ts`
+* `logged-in-guard.service.ts`
+* `logged-out-guard.service.ts`
