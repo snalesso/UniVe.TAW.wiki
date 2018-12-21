@@ -70,7 +70,8 @@ Solo gli utenti con grado <code>[infrastructure.identity.Roles.Administrator ](h
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/AuthRoutes.ts#L47)
     * **Autenticazione richiesta**: no
     * **Response.body**: `infrastructure.net.HttpMessage<string>` (JWT di accesso)
-    * **Descrizione**: Se l'utente identificato dalle credenziali fornite non è bannato fornisce il JWT di accesso, altrimenti restituisce `null`. La gestione delle credenziali è descritta [qui](/Autenticazione).
+    * **Descrizione**: Se l'utente identificato dalle credenziali fornite non è bannato fornisce il JWT di accesso, altrimenti restituisce `null`.  
+Le tecniche utilizzate per l'invio delle credenziali e la validazione delle richieste sono descritte [qui](/Autenticazione).
 
 ## Game
 * /game/playables
