@@ -1,6 +1,6 @@
 La web application è formata dalle seguenti pagine:
 
-* Registrazione
+* [Registrazione](WebApp-Registrazione)
 * Login
 * Match Finder
 * Match
