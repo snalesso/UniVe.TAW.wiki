@@ -1,6 +1,7 @@
-La web application è formata dalle seguenti pagine:
+# Web Application
 
-* [Registrazione](WebApp-Registrazione)
+## Pagine
+* [Registrazione](WebApp.Pages.Signup)
 * Login
 * Match Finder
 * Match
@@ -8,12 +9,10 @@ La web application è formata dalle seguenti pagine:
 * Rankings
 * Profilo
 
-**Components**
-
+## Components
 * ...
 
-**Services**
-
+## Services
 * `auth.service.ts`
 * `chat.service.ts`
 * `game.service.ts`
