@@ -1,4 +1,4 @@
-# Registrazione
+# Pagina di registrazione
 
 **Aggiungere screenshot**
 
