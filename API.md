@@ -111,10 +111,6 @@ Le tecniche utilizzate per l'invio delle credenziali e la validazione delle rich
     * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IOwnSideMatchStatus](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L62)></code> (informazioni sulla partita)
     * **Descrizione**: Restituisce tutte le informazioni relative alla partita a cui l'utente loggato sta partecipando, e solamente le informazioni ad esso visibili.
 * /game/matches/`:matchId`/config
-  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L80)
-    * **Autenticazione richiesta**: si
-    * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IMatchConfigStatus](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L62)></code> (la stato della configurazione della flotta)
-    * **Descrizione**: Restituisce un oggetto che descrive se l'utente ha completato la fase di configurazione della flotta, e le i vincoli di configurazione nel caso questa non sia ancora stata effettuata.
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L133)
     * **Autenticazione richiesta**: si
     * **Request.body**: <code>[infrastructure.game.IShipPlacement](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/game.ts#L26)[]</code> (posizionamento e orientamento di ogni singola nave)
@@ -124,16 +120,6 @@ Le tecniche utilizzate per l'invio delle credenziali e la validazione delle rich
         * **Addressee**: entrambi i giocatori
         * **Body**: [`application.DTOs.IMatchStartedEventDto`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L128)
     * **Descrizione**: Invia l'elenco dei posizionamenti e degli orientamenti di ogni singola nave, e restituisce l'esito della configurazione.
-* /game/matches/`:matchId`/ownTurnInfo
-  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L266)
-    * **Autenticazione richiesta**: si
-    * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IOwnTurnInfoDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L74)></code> (informazioni sul turno utente)
-    * **Descrizione**: Restituisce le informazioni necessarie alla gestione del turno dell'utente loggato.
-* /game/matches/`:matchId`/enemyTurnInfo
-  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L458)
-    * **Autenticazione richiesta**: si
-    * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IEnemyTurnInfoDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L74)></code> (informazioni sul turno avversario)
-    * **Descrizione**: Restituisce le informazioni necessarie alla gestione del turno dell'avversario.
 * /game/matches/`:matchId`/singleShot
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L341)
     * **Autenticazione richiesta**: si
