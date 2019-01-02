@@ -17,5 +17,7 @@
 * `chat.service.ts`
 * `game.service.ts`
 * `identity.service.ts`
-* `logged-in-guard.service.ts`
-* `logged-out-guard.service.ts`
+
+## Guards
+* `logged-in.guard.ts`
+* `logged-out.guard.ts`
