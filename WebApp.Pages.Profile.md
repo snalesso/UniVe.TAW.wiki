@@ -1,5 +1,5 @@
 La pagina profilo permette di visualizzare tutte le informazioni relative ad un utente, comprendendo oltre all'anagrafica dell'account anche lo storico delle partite giocate e i comandi di moderazione (visualizzabili solo dagli utenti con poteri elevati).
-È rappresentata dal component `ui/identity/users/profile/profile.component.ts`, il quale visualizza al suo interno anche il componente Match History.
+È mappata sulla route `/user/:userId` ed è rappresentata dal component `ui/identity/users/profile/profile.component.ts`, il quale visualizza al suo interno anche il componente relativo al Match History.
 
 ## Match History
 
