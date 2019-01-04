@@ -1,3 +1,5 @@
+# Registrazione
+
 La pagina di registrazione è mappata sulla route `/signup` e visualizza il component `app/ui/identity/signup/signup.component.ts` il quale mette a disposizione il form per la registrazione, i cui campi sono:
 * **Username** (obbligatorio)
 * **Password** (obbligatorio)
