@@ -109,48 +109,44 @@ Le tecniche utilizzate per l'invio delle credenziali e la validazione delle rich
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L40)
     * **Autenticazione richiesta**: si
     * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IMatchDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs/game.ts#L32)></code> (informazioni sulla partita)
-    * **Descrizione**: Restituisce tutte le informazioni relative alla partita a cui l'utente loggato sta partecipando, e solamente le informazioni ad esso visibili.
+    * **Descrizione**: Restituisce tutte le informazioni relative alla partita a cui l'utente loggato sta partecipando, e solamente le informazioni visibili dal punto di vista di quel giocatore.
 * /game/matches/`:matchId`/config
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L145)
     * **Autenticazione richiesta**: si
-    * **Request.body**: <code>[infrastructure.game.IShipPlacement](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/game.ts#L26)[]</code> (posizionamento e orientamento di ogni singola nave)
-    * **Response.body**: `infrastructure.net.HttpMessage<bool>` (l'esito della configurazione)
+    * **Request.body**: <code>[infrastructure.game.IShipPlacement](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/game.ts#L26)[]</code> (posizione e orientamento di ogni singola nave)
+    * **Response.body**: `infrastructure.net.HttpMessage<boolean>` (l'esito della configurazione)
     * **Eventi**
       * MatchStarted
         * **Addressee**: entrambi i giocatori
-        * **Body**: [`application.DTOs.IMatchStartedEventDto`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L128)
+        * **Body**: [`application.DTOs.IMatchStartedEventDto`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs/game.ts#L60)
     * **Descrizione**: Invia l'elenco dei posizionamenti e degli orientamenti di ogni singola nave, e restituisce l'esito della configurazione.
 * /game/matches/`:matchId`/singleShot
-  * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L341)
+  * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L255)
     * **Autenticazione richiesta**: si
     * **Request.body**: <code>[infrastructure.game.ISingleShotMatchAction](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/game.ts#L66)</code> (wefwefw)
-    * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IAttackResultDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L139)></code> (il risultato dell'attacco)
+    * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IAttackResultDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs/game.ts#L74)></code> (il risultato dell'attacco)
     * **Eventi**:
       * YouGotShot
         * **Addressee**: giocatore colpito
-        * **Body**: [`application.DTOs.IYouGotShotEventDto`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L173)
-      * MatchEnded
-        * **Addressee**: entrambi i giocatori
-        * **Body**: [`application.DTOs.IMatchEndedEventDto`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L173)
-    * **Descrizione**: Effettua un attacco su una singola coordinata, e restituisce un oggetto che descrive i cambiamenti che l'attacco hanno causato al campo avversario e allo stato della partita.
+        * **Body**: [`application.DTOs.IYouGotShotEventDto`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs/game.ts#L67)
 
 ## Chat
 * /chat
-  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/ChatRoutes.ts#L31)
+  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/ChatRoutes.ts#L33)
     * **Autenticazione richiesta**: si
-    * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IChatDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L168)[]></code> (la lista delle chat)
+    * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IChatDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs/chat.ts#L20)[]></code> (la lista delle chat)
     * **Descrizione**: Restituisce la lista degli utenti con cui l'utente specificato può parlare, e per gli utenti con cui ha già parlato il relativo storico dei messaggi scambiati.
 * /chat/`:userId`
-  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/ChatRoutes.ts#L224)
+  * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/ChatRoutes.ts#L222)
     * **Autenticazione richiesta**: si
-    * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IChatMessageDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L156)></code> (la lista dei messaggi)
+    * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IChatMessageDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs/chat.ts#L8)></code> (la lista dei messaggi)
     * **Descrizione**: Restituisce la lista dei messaggi scambiati con l'utente specificato.
-  * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/ChatRoutes.ts#L143)
+  * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/ChatRoutes.ts#L145)
     * **Autenticazione richiesta**: si
-    * **Request.body**: <code>[application.DTOs.INewMessage](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L146)</code> (il messaggio da inviare)
-    * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IChatMessageDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L156)[]></code> (il messaggio inviato e il relativo timestamp)
+    * **Request.body**: <code>[application.DTOs.INewMessage](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs/chat.ts#L3)</code> (il messaggio da inviare)
+    * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IChatMessageDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs/chat.ts#L8)[]></code> (il messaggio inviato e il relativo timestamp)
     * **Eventi**:
       * YouGotANewMessage
         * **Addressee**: giocatore a cui è indirizzato il messaggio
-        * **Body**: [`application.DTOs.IChatMessageDto`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs.ts#L156)
+        * **Body**: [`application.DTOs.IChatMessageDto`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs/chat.ts#L8)
     * **Descrizione**: Invia un messaggio all'utente specificato e, in caso la consegna vada a buon fine, restituisce il messaggio inviato con il timestamp della consegna.
