@@ -6,8 +6,8 @@ Per ogni utente in classifica visualizza:
 * Username
 * Numero della graduatoria
 * Percentuale delle partite vinte rispetto al totale delle partite giocate
-* Numbero di partite vinte
-* Numbero di partite perse
+* Numero di partite vinte
+* Numero di partite perse
 
 **Pagina dei rankings**
 
