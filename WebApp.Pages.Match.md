@@ -1,7 +1,7 @@
 # Match
 
 La pagina "Match" visualizza i controlli per la gestione di tutte le fasi di una partita.
-È mappata sulla route `/match/:matchId` ed visualizza il component `app/ui/game/match/match.component.ts`, che a sua volta utilizza i seguenti components:
+È mappata sulla route `/match/:matchId` e visualizza il component `app/ui/game/match/match.component.ts`, che a sua volta utilizza i seguenti components:
 * `app/ui/game/match/match/fleet-configurator.component.ts`
 * `app/ui/game/match/match/own-turn-controller.component.ts`
 * `app/ui/game/match/match/enemy-turn-controller.component.ts`
