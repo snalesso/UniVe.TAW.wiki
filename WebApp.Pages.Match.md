@@ -17,7 +17,8 @@ Una volta che entrambi hanno terminato la fase di schieramento, il component vie
 
 Questi due componenti visualizzano le griglie dei campi battaglia dei due giocatori.  
 * `app/ui/game/match/match/own-field-controller.component.ts` rappresenta il campo del giocatore loggato, visualizza le proprie navi e le coordinate colpite dal nemico
-* `app/ui/game/match/match/enemy-field-controller.component.ts` rappresenta visualizza le navi nemiche, i punti già colpiti e, durante il proprio turno, permette di sferrare un attacco tramite click sulla coordinata che si vuole colpire
+* `app/ui/game/match/match/enemy-field-controller.component.ts` rappresenta visualizza le navi nemiche, i punti già colpiti e, durante il proprio turno, permette di sferrare un attacco tramite click sulla coordinata che si vuole colpire.  
+Il nome dell'avversario inoltre è un link alla pagina del profilo del giocatore.
 
 ## Match chat
 
