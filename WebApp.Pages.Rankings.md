@@ -4,9 +4,10 @@ La pagina dei rankings permette di visualizzare la classifica dei 10 migliori gi
 È mappata sulla route `/rankings` ed è rappresentata dal component `app/ui/identity/rankings/rankings.component.ts`.  
 Per ogni utente in classifica visualizza:
 * Username
+* Numero della graduatoria
+* Percentuale delle partite vinte rispetto al totale delle partite giocate
 * Numbero di partite vinte
 * Numbero di partite perse
-* Percentuale delle partite vinte rispetto al totale delle partite giocate
 
 **Pagina dei rankings**
 
