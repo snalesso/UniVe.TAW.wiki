@@ -6,3 +6,11 @@ La pagina profilo permette di visualizzare tutte le informazioni relative ad un 
 ## Match History
 
 È rappresentato dal component `app/ui/identity/users/match-history/match-history.component.ts` e visualizza l'elenco delle ultime 20 partite giocate, visualizzando per ognuna di queste data e ora, avversario ed esito della partita.
+
+**Pagina profilo dell'admin**
+
+![](https://github.com/snalesso/UniVe.TAW/blob/master/docs/screenshots/web/profile-admin.png)
+
+**Pagina profilo di un utente moderabile**
+
+![](https://github.com/snalesso/UniVe.TAW/blob/master/docs/screenshots/web/profile-mod-on-player.png)
