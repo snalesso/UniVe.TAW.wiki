@@ -7,3 +7,7 @@ Per ogni utente in classifica visualizza:
 * Numbero di partite vinte
 * Numbero di partite perse
 * Percentuale delle partite vinte rispetto al totale delle partite giocate
+
+**Pagina dei rankings**
+
+![](https://github.com/snalesso/UniVe.TAW/blob/master/docs/screenshots/web/rankings.png)
