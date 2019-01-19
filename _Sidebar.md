@@ -8,7 +8,7 @@
 * [Guida](Installazione)
 
 **Avvio**
-* [Avvio Web Service](Avvio-Web-Service)
-* [Avvio WebApp](Avvio-WebApp)
+* [Avvio web service](Avvio-web-service)
+* [Avvio web app](Avvio-web-app)
 * [Avvio mobile app](Avvio-mobile-app)
 * [Avvio applicazione windows](Avvio-applicazione-windows)
