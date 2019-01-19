@@ -77,7 +77,7 @@ Le tecniche utilizzate per l'invio delle credenziali e la validazione delle rich
 * /game/playables
   * [GET](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/GameRoutes.ts#L34)
     * **Autenticazione richiesta**: si
-    * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IPlayables](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs/game.ts#L10)></code>
+    * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IPlayablesDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs/game.ts#L10)></code>
     * **Descrizione**: Fornisce le informazioni relative alle partite in attesa disponibili, alla possibilità del giocatore di crearne una, gli ID delle eventuali partita in attesa creata dall'utente e partita a cui sta partecipando
 * /game/pendingMatches
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/PendingMatchesRoutes.ts#L40)
