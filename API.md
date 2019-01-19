@@ -115,20 +115,13 @@ Le tecniche utilizzate per l'invio delle credenziali e la validazione delle rich
     * **Autenticazione richiesta**: si
     * **Request.body**: <code>[infrastructure.game.IShipPlacement](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/game.ts#L26)[]</code> (posizione e orientamento di ogni singola nave)
     * **Response.body**: `infrastructure.net.HttpMessage<boolean>` (l'esito della configurazione)
-    * **Eventi**
-      * MatchStarted
-        * **Addressee**: entrambi i giocatori
-        * **Body**: [`application.DTOs.IMatchStartedEventDto`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs/game.ts#L60)
     * **Descrizione**: Invia l'elenco dei posizionamenti e degli orientamenti di ogni singola nave, e restituisce l'esito della configurazione.
 * /game/matches/`:matchId`/singleShot
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L255)
     * **Autenticazione richiesta**: si
     * **Request.body**: <code>[infrastructure.game.ISingleShotMatchAction](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/game.ts#L66)</code> (wefwefw)
     * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IAttackResultDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs/game.ts#L74)></code> (il risultato dell'attacco)
-    * **Eventi**:
-      * YouGotShot
-        * **Addressee**: giocatore colpito
-        * **Body**: [`application.DTOs.IYouGotShotEventDto`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs/game.ts#L67)
+    * **Descrizione**: Invia la coordinata da attaccare e restituisce un oggetto che rappresenta l'esito dell'attacco, contenente le celle nemiche coinvolte e i relativi cambiamenti.
 
 ## Chat
 * /chat
