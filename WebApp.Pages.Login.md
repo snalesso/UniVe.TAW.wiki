@@ -5,3 +5,7 @@ La pagina di login è mappata sulla route `/login` e visualizza il component `ap
 * Password
 
 Tramite il servizio `app/services/identity.service.ts` effettua la [procedura di autenticazione](https://github.com/snalesso/UniVe.TAW/wiki/Autenticazione) per ottenere il JWT necessario alla validazione delle richieste successive.
+
+**Pagina di login**
+
+![](https://github.com/snalesso/UniVe.TAW/blob/master/docs/screenshots/web/login.png)
