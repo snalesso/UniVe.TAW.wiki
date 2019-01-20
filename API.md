@@ -119,7 +119,7 @@ Le tecniche utilizzate per l'invio delle credenziali e la validazione delle rich
 * /game/matches/`:matchId`/singleShot
   * [POST](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/routing/MatchesRoutes.ts#L255)
     * **Autenticazione richiesta**: si
-    * **Request.body**: <code>[infrastructure.game.ISingleShotMatchAction](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/game.ts#L66)</code> (wefwefw)
+    * **Request.body**: <code>[infrastructure.game.ISingleShotMatchAction](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/infrastructure/game.ts#L66)</code> (informazioni sull’attacco)
     * **Response.body**: <code>infrastructure.net.HttpMessage<[application.DTOs.IAttackResultDto](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebService/src/application/DTOs/game.ts#L74)></code> (il risultato dell'attacco)
     * **Descrizione**: Invia la coordinata da attaccare e restituisce un oggetto che rappresenta l'esito dell'attacco, contenente le celle nemiche coinvolte e i relativi cambiamenti.
 
