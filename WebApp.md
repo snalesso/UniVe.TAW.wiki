@@ -9,9 +9,6 @@
 * [Rankings](WebApp.Pages.Rankings)
 * [Profilo](WebApp.Pages.Profile)
 
-## Components
-* ...
-
 ## Services
 * `auth.service.ts`
 * `chat.service.ts`
