@@ -4,7 +4,7 @@
   * [Link per il download](https://nodejs.org/en/download/)
 * MongoDB - Community Server
   * [Link per il download](https://www.mongodb.com/download-center?jmp=nav#community)
-  * Assicurarsi che la path della **cartella* che contiene mongod.exe (es. "C:\Program Files\MongoDB\Server\4.0\bin\mongod.exe") sia presente nella variabile di ambiente `Path` (utente o sistema)
+  * Assicurarsi che la path della **cartella** che contiene mongod.exe (es. "C:\Program Files\MongoDB\Server\4.0\bin\mongod.exe") sia presente nella variabile di ambiente `Path` (utente o sistema)
 * JDK
   * [Link per il download](https://www.oracle.com/technetwork/java/javase/downloads/index.html)
 * Android Studio
