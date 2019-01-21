@@ -10,11 +10,11 @@
 * [Profilo](WebApp.Pages.Profile)
 
 ## Services
-* `auth.service.ts`
-* `chat.service.ts`
-* `game.service.ts`
-* `identity.service.ts`
+* [`auth.service.ts`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebSite/src/app/services/auth.service.ts)
+* [`chat.service.ts`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebSite/src/app/services/chat.service.ts)
+* [`game.service.ts`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebSite/src/app/services/game.service.ts)
+* [`identity.service.ts`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebSite/src/app/services/identity.service.ts)
 
 ## Guards
-* `logged-in.guard.ts`
-* `logged-out.guard.ts`
+* [`logged-in.guard.ts`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebSite/src/app/guards/logged-in.guard.ts)
+* [`logged-out.guard.ts`](https://github.com/snalesso/UniVe.TAW/blob/master/UniVe.TAW.WebSite/src/app/guards/logged-out.guard.ts)
